@@ -97,10 +97,9 @@
         <input type="checkbox" id="is-anonymous" onchange="toggleAnonymous()">
         <label for="is-anonymous">Make this donation anonymous</label>
       </div>
-      <div class="form-group">
-        <label class="form-label">Add Comment / Message (Optional)</label>
-        <textarea class="form-text-input" style="min-height:60px;resize:vertical;" id="donor-message"></textarea>
-      </div>
+      
+      <!-- REMOVED: Comment/Message box has been deleted from here -->
+
       <p>
         <button class="submit-donation-btn" id="next-button" onclick="goToStepTwo(); document.querySelector('.zrc-header-methods').classList.add('step-2-enabled');">Next: Choose Payment</button>
       </p>
@@ -172,6 +171,12 @@
   
   const API_ENDPOINT = 'https://zrc-payment-backend.vercel.app/api/checkout';
 
+  // NEW: Capture the message from the URL parameter (?message=...)
+  function getPledgedMessage() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('message') || '';
+  }
+
   function selectAmount(val, element, isCustom = false) {
     document.querySelectorAll('.amount-pill').forEach(p => p.classList.remove('active'));
     if (element) element.classList.add('active');
@@ -242,7 +247,7 @@
       donorName: document.getElementById('is-anonymous').checked ? 'Anonymous' : document.getElementById('donor-name').value,
       donationAmount: parseFloat(amount),
       donationCurrency: document.getElementById('currency-picker').value,
-      messageText: document.getElementById('donor-message').value,
+      messageText: getPledgedMessage(), // NOW: Gets message from URL instead of textbox
       paymentMethod: selectedMethod,
       phoneNumber: phoneInput,
       network: document.getElementById('momo-network').value
@@ -264,7 +269,6 @@
 
       if (res.ok && (data.status === 'success' || data.success === true)) {
         if (data.redirect_url) {
-          // CRITICAL: Full-window redirect so 3D Secure / OTP loads with zero iframe blocks
           (window.top || window).location.href = data.redirect_url;
         } else {
           throw new Error("Payment URL was not returned by gateway.");
