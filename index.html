@@ -176,9 +176,11 @@
         <div class="zrc-tab" id="tab-bank" onclick="selectMethod('bank', this)">Bank Transfer</div>
       </div>
 
-      <div class="form-group">
-        <label class="form-label">Mobile Number</label> 
-        <input class="form-text-input" type="tel" id="momo-number" placeholder="e.g. 097XXXXXXXX">
+      <div id="momo-number-container" style="display:block;">
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label> 
+          <input class="form-text-input" type="tel" id="momo-number" placeholder="e.g. 097XXXXXXXX">
+        </div>
       </div>
       
       <div id="momo-fields-container">
@@ -287,6 +289,7 @@
     selectedMethod = type;
     document.querySelectorAll('.zrc-tab').forEach(t => t.classList.remove('active'));
     element.classList.add('active');
+    document.getElementById('momo-number-container').style.display = (type === 'momo') ? 'block' : 'none';
     document.getElementById('momo-fields-container').style.display = (type === 'momo') ? 'block' : 'none';
     document.getElementById('card-fields-container').style.display = (type === 'card') ? 'block' : 'none';
     document.getElementById('bank-fields-container').style.display = (type === 'bank') ? 'block' : 'none';
@@ -297,10 +300,15 @@
     const amount = document.getElementById('donation-amount').value;
     if (!amount || parseFloat(amount) <= 0) { alert("Please enter a valid amount."); return; }
 
-    const phoneInput = document.getElementById('momo-number').value.trim();
-    if (!phoneInput || phoneInput.length < 9) {
-      alert("Please enter a valid phone number.");
-      return;
+    let phoneInput = '';
+    let networkInput = '';
+    if (selectedMethod === 'momo') {
+      phoneInput = document.getElementById('momo-number').value.trim();
+      if (!phoneInput || phoneInput.length < 9) {
+        alert("Please enter a valid phone number.");
+        return;
+      }
+      networkInput = document.getElementById('momo-network').value;
     }
 
     isProcessing = true;
@@ -321,7 +329,7 @@
       messageText: getPledgedMessage(), 
       paymentMethod: selectedMethod,
       phoneNumber: phoneInput,
-      network: document.getElementById('momo-network').value
+      network: networkInput
     };
 
     document.querySelector('.zrc-header').style.display = 'none';
