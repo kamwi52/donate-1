@@ -8,23 +8,35 @@
     #zrc-donation-widget {
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      margin: 15px auto;
-      padding: 0 10px;
+      margin: 0 auto;
+      padding: 0 5px;
       width: 100%;
-      max-width: 500px; 
+      max-width: 100%; 
     }
-    @media (min-width: 768px) { #zrc-donation-widget { margin: 20px auto; padding: 0 10px; } }
+    @media (min-width: 768px) { 
+      #zrc-donation-widget { 
+        max-width: 500px; 
+        margin: 20px auto; 
+        padding: 0 10px; 
+      } 
+    }
 
     #zrc-donation-widget .zrc-main-card { 
       background: #ffffff; 
       border: 1px solid #eef0f2; 
       border-radius: 12px; 
-      padding: 20px; 
+      padding: 12px; /* Smaller padding for mobile to prevent overflow */
       box-shadow: 0 10px 30px rgba(0,0,0,0.04); 
       box-sizing: border-box; 
       width: 100%; 
       min-height: auto; 
       position: relative; 
+      overflow-x: hidden; /* Prevents elements from breaking layout horizontally */
+    }
+    @media (min-width: 768px) {
+      #zrc-donation-widget .zrc-main-card {
+        padding: 20px;
+      }
     }
     
     #zrc-donation-widget .zrc-header { 
@@ -70,7 +82,7 @@
     #zrc-donation-widget .inline-checkbox-group input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
     #zrc-donation-widget .inline-checkbox-group label { font-size: 0.85rem; font-weight: bold; color: #495057; cursor: pointer; }
     
-    #zrc-donation-widget .submit-donation-btn { background: linear-gradient(135deg, #e21a22 0%, #ff3b42 100%); color: white; border: none; width: 100%; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(226, 26, 34, 0.3); transition: all 0.3s ease; }
+    #zrc-donation-widget .submit-donation-btn { background: linear-gradient(135deg, #e21a22 0%, #ff3b42 100%); color: white; border: none; width: 100%; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(226, 26, 34, 0.3); transition: all 0.3s ease; box-sizing: border-box; }
     #zrc-donation-widget .submit-donation-btn:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
 
     #zrc-donation-widget .bank-details-box { 
@@ -111,7 +123,7 @@
 
 <div id="zrc-donation-widget">
   <div class="zrc-main-card">
-    <!-- HEADER: ONLY SHOWS AMOUNT NOW -->
+    <!-- HEADER: AMOUNT -->
     <div class="zrc-header">
       <div class="zrc-amount-box">
         <span class="zrc-amount-label">DONATION AMOUNT</span>
@@ -150,7 +162,7 @@
         </div>
       </div>
 
-      <!-- EMAIL FIELD (Replacing Comment Box) -->
+      <!-- EMAIL FIELD -->
       <div class="form-group">
         <label class="form-label">Email Address</label>
         <input class="form-text-input" type="email" id="donor-email" placeholder="email@example.com">
@@ -169,7 +181,7 @@
     <!-- Step 2 -->
     <div style="display:none;" id="step-2-state">
       
-      <!-- PAYMENT METHODS MOVED HERE (Only visible in Step 2) -->
+      <!-- PAYMENT METHODS -->
       <div class="zrc-header-methods">
         <div class="zrc-tab active" id="tab-momo" onclick="selectMethod('momo', this)">Mobile Money</div>
         <div class="zrc-tab" id="tab-card" onclick="selectMethod('card', this)">Card Payment</div>
@@ -205,12 +217,12 @@
       <div style="display:none;" id="bank-fields-container">
         <div class="bank-details-box">
           <span class="bank-title">Banking Details</span>
-          <div class="bank-row"><strong>Bank Name:</strong> <span></span></div>
-          <div class="bank-row"><strong>Account Name:</strong> <span></span></div>
-          <div class="bank-row"><strong>Account Number:</strong> <span></span></div>
-          <div class="bank-row"><strong>Branch:</strong> <span></span></div>
-          <div class="bank-row"><strong>Sort Code:</strong> <span></span></div>
-          <div class="bank-row"><strong>Swift Code:</strong> <span></span></div>
+          <div class="bank-row"><strong>Bank Name:</strong> <span>Indo Zambia Bank</span></div>
+          <div class="bank-row"><strong>Account Name:</strong> <span>Geolex Creations</span></div>
+          <div class="bank-row"><strong>Account Number:</strong> <span>0102040000725</span></div>
+          <div class="bank-row"><strong>Branch:</strong> <span>Livingstone</span></div>
+          <div class="bank-row"><strong>Sort Code:</strong> <span>091010</span></div>
+          <div class="bank-row"><strong>Swift Code:</strong> <span>INZAZMLX</span></div>
         </div>
       </div>
 
@@ -316,16 +328,16 @@
     payBtn.disabled = true;
     payBtn.innerText = "Processing...";
 
-    // Combine First and Last Name for the backend
     const fullName = document.getElementById('is-anonymous').checked 
       ? 'Anonymous' 
       : `${document.getElementById('first-name').value} ${document.getElementById('last-name').value}`;
 
+    // FIXED: Changed donorEmail to 'email' to match backend requirements
     const donorRecord = {
       donorName: fullName,
       donationAmount: parseFloat(amount),
       donationCurrency: document.getElementById('currency-picker').value,
-      donorEmail: document.getElementById('donor-email').value, // NOW INCLUDED
+      email: document.getElementById('donor-email').value, 
       messageText: getPledgedMessage(), 
       paymentMethod: selectedMethod,
       phoneNumber: phoneInput,
