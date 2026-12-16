@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZRC Donation</title>
   <style>
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
     #zrc-donation-widget {
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -25,54 +33,39 @@
       background: #ffffff; 
       border: 1px solid #eef0f2; 
       border-radius: 12px; 
-      padding: 12px; /* Smaller padding for mobile to prevent overflow */
+      padding: 16px; 
       box-shadow: 0 10px 30px rgba(0,0,0,0.04); 
       box-sizing: border-box; 
       width: 100%; 
-      min-height: auto; 
       position: relative; 
-      overflow-x: hidden; /* Prevents elements from breaking layout horizontally */
+      overflow-x: hidden; 
     }
     @media (min-width: 768px) {
-      #zrc-donation-widget .zrc-main-card {
-        padding: 20px;
-      }
+      #zrc-donation-widget .zrc-main-card { padding: 20px; }
     }
     
     #zrc-donation-widget .zrc-header { 
-      display: flex; 
-      flex-direction: column; 
-      align-items: center; 
-      justify-content: center;
       border-bottom: 1px solid #e9ecef; 
-      padding-bottom: 15px; 
+      padding-bottom: 12px; 
       margin-bottom: 15px; 
+      text-align: center;
     }
-    @media (min-width: 768px) { #zrc-donation-widget .zrc-header { flex-direction: row; justify-content: center; gap: 15px; } }
-
-    /* TABS STYLING */
-    #zrc-donation-widget .zrc-header-methods { display: flex; gap: 6px; background: #f1f3f5; padding: 3px; border-radius: 30px; align-items: center; overflow-x: auto; max-width: 100%; box-sizing: border-box; margin-bottom: 20px; }
-    #zrc-donation-widget .zrc-tab { background: transparent; border: none; border-radius: 20px; padding: 6px 12px; margin: 0; display: inline-flex; align-items: center; font-weight: bold; font-size: 0.8rem; color: #495057; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; user-select: none; }
-    #zrc-donation-widget .zrc-tab:hover { background: #dee2e6; color: #212529; }
-    #zrc-donation-widget .zrc-tab.active { background: #e21a22; color: #ffffff; }
-    
-    #zrc-donation-widget .zrc-amount-box { text-align: center; width: 100%; }
     #zrc-donation-widget .zrc-amount-label { display: block; font-size: 0.65rem; font-weight: bold; color: #868e96; letter-spacing: 1px; margin-bottom: 2px; }
     #zrc-donation-widget .zrc-amount-val { font-size: 1.2rem; font-weight: 800; color: #1a1a1a; }
     #zrc-donation-widget .zrc-currency-tag { font-size: 0.75rem; font-weight: bold; color: #6c757d; background: #f1f3f5; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
     
     #zrc-donation-widget .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    #zrc-donation-widget .amount-pill { background: #f8f9fa; border: 2px solid #f1f3f5; padding: 8px; font-size: 0.85rem; text-align: center; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.2s ease; color: #495057; }
-    #zrc-donation-widget .amount-pill:hover, #zrc-donation-widget .amount-pill.active { background: linear-gradient(135deg, #e21a22 0%, #ff3b42 100%); color: white; border-color: #e21a22; box-shadow: 0 4px 10px rgba(226, 26, 34, 0.2); }
+    #zrc-donation-widget .amount-pill { background: #f8f9fa; border: 2px solid #f1f3f5; padding: 10px; font-size: 0.85rem; text-align: center; border-radius: 8px; font-weight: bold; cursor: pointer; color: #495057; transition: all 0.2s ease; }
+    #zrc-donation-widget .amount-pill:hover, #zrc-donation-widget .amount-pill.active { background: #e21a22; color: white; border-color: #e21a22; }
     
-    #zrc-donation-widget .custom-amount-wrapper { position: relative; margin-bottom: 12px; }
-    #zrc-donation-widget .custom-amount-input { width: 100%; padding: 10px; font-size: 1.1rem; font-weight: bold; border: 2px solid #e9ecef; border-radius: 8px; box-sizing: border-box; padding-right: 100px; color: #212529; }
+    #zrc-donation-widget .custom-amount-wrapper { position: relative; margin-bottom: 15px; }
+    #zrc-donation-widget .custom-amount-input { width: 100%; padding: 10px; font-size: 1.1rem; font-weight: bold; border: 2px solid #e9ecef; border-radius: 8px; box-sizing: border-box; padding-right: 80px; color: #212529; }
     #zrc-donation-widget .custom-amount-input:focus { border-color: #e21a22; outline: none; }
     #zrc-donation-widget .currency-select { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background-color: #f1f3f5; font-weight: bold; font-size: 0.9rem; color: #495057; padding: 6px 10px; border-radius: 6px; }
     
     #zrc-donation-widget .form-group { margin-bottom: 12px; text-align: left; }
     #zrc-donation-widget .form-label { display: block; font-size: 0.85rem; font-weight: bold; color: #495057; margin-bottom: 4px; }
-    #zrc-donation-widget .form-text-input { width: 100%; padding: 8px 12px; border: 2px solid #e9ecef; border-radius: 6px; font-size: 0.9rem; box-sizing: border-box; color: #333; }
+    #zrc-donation-widget .form-text-input { width: 100%; padding: 10px 12px; border: 2px solid #e9ecef; border-radius: 6px; font-size: 0.9rem; box-sizing: border-box; color: #333; }
     #zrc-donation-widget .form-text-input:focus { border-color: #e21a22; outline: none; }
     
     #zrc-donation-widget .name-row { display: flex; gap: 10px; margin-bottom: 12px; }
@@ -82,40 +75,12 @@
     #zrc-donation-widget .inline-checkbox-group input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
     #zrc-donation-widget .inline-checkbox-group label { font-size: 0.85rem; font-weight: bold; color: #495057; cursor: pointer; }
     
-    #zrc-donation-widget .submit-donation-btn { background: linear-gradient(135deg, #e21a22 0%, #ff3b42 100%); color: white; border: none; width: 100%; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(226, 26, 34, 0.3); transition: all 0.3s ease; box-sizing: border-box; }
+    #zrc-donation-widget .submit-donation-btn { background: linear-gradient(135deg, #e21a22 0%, #ff3b42 100%); color: white; border: none; width: 100%; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(226, 26, 34, 0.3); box-sizing: border-box; }
     #zrc-donation-widget .submit-donation-btn:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
 
-    #zrc-donation-widget .bank-details-box { 
-      background: #fffafa; 
-      border: 2px dashed #e21a22; 
-      border-radius: 10px; 
-      padding: 15px; 
-      margin-bottom: 15px; 
-    }
-    #zrc-donation-widget .bank-title {
-      color: #e21a22;
-      font-size: 0.85rem;
-      font-weight: 800;
-      margin: 0 0 10px 0;
-      text-transform: uppercase;
-      text-align: center;
-      display: block;
-    }
-    #zrc-donation-widget .bank-row { 
-      display: flex; 
-      justify-content: space-between; 
-      margin-bottom: 6px; 
-      font-size: 0.85rem; 
-      border-bottom: 1px solid #ffebeb;
-      padding-bottom: 4px;
-    }
-    #zrc-donation-widget .bank-row strong { color: #666; font-weight: 600; }
-    #zrc-donation-widget .bank-row span { color: #1a1a1a; font-weight: 700; text-align: right; }
-
-    #zrc-donation-widget .state-container { display: none; position: relative; width: 100%; min-height: 300px; }
+    #zrc-donation-widget .state-container { display: none; text-align: center; padding: 40px 0; }
     #zrc-donation-widget .state-container.active { display: block; }
-    #zrc-donation-widget .state-loader { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 15px; color: #868e96; font-weight: bold; text-align: center; width: 100%; }
-    #zrc-donation-widget .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #e21a22; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+    #zrc-donation-widget .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #e21a22; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
   </style>
 </head>
@@ -123,17 +88,14 @@
 
 <div id="zrc-donation-widget">
   <div class="zrc-main-card">
-    <!-- HEADER: AMOUNT -->
     <div class="zrc-header">
-      <div class="zrc-amount-box">
-        <span class="zrc-amount-label">DONATION AMOUNT</span>
-        <span class="zrc-amount-val" id="header-amount-val">50.00</span>
-        <span class="zrc-currency-tag" id="header-currency-tag">ZMW</span>
-      </div>
+      <span class="zrc-amount-label">DONATION AMOUNT</span>
+      <span class="zrc-amount-val" id="header-amount-val">50.00</span>
+      <span class="zrc-currency-tag" id="header-currency-tag">ZMW</span>
     </div>
 
-    <!-- Step 1 -->
-    <div id="step-1-state">
+    <!-- SINGLE STEP FORM -->
+    <div id="form-state">
       <div class="amount-grid">
         <div class="amount-pill active" onclick="selectAmount(50, this)">50</div>
         <div class="amount-pill" onclick="selectAmount(100, this)">100</div>
@@ -150,7 +112,6 @@
         </select>
       </div>
 
-      <!-- SPLIT NAME FIELDS -->
       <div class="name-row">
         <div class="form-group">
           <label class="form-label">First Name</label>
@@ -162,7 +123,6 @@
         </div>
       </div>
 
-      <!-- EMAIL FIELD -->
       <div class="form-group">
         <label class="form-label">Email Address</label>
         <input class="form-text-input" type="email" id="donor-email" placeholder="email@example.com">
@@ -173,79 +133,19 @@
         <label for="is-anonymous">Make this donation anonymous</label>
       </div>
 
-      <p style="margin: 0;">
-        <button class="submit-donation-btn" id="next-button" onclick="goToStepTwo()">Next: Choose Payment</button>
-      </p>
+      <button class="submit-donation-btn" id="pay-button" onclick="submitDirectToTingg()">Donate Now</button>
     </div>
 
-    <!-- Step 2 -->
-    <div style="display:none;" id="step-2-state">
-      
-      <!-- PAYMENT METHODS -->
-      <div class="zrc-header-methods">
-        <div class="zrc-tab active" id="tab-momo" onclick="selectMethod('momo', this)">Mobile Money</div>
-        <div class="zrc-tab" id="tab-card" onclick="selectMethod('card', this)">Card Payment</div>
-        <div class="zrc-tab" id="tab-bank" onclick="selectMethod('bank', this)">Bank Transfer</div>
-      </div>
-
-      <div id="momo-number-container" style="display:block;">
-        <div class="form-group">
-          <label class="form-label">Mobile Number</label> 
-          <input class="form-text-input" type="tel" id="momo-number" placeholder="e.g. 097XXXXXXXX">
-        </div>
-      </div>
-      
-      <div id="momo-fields-container">
-        <div class="form-group">
-          <label class="form-label">Select Mobile Network</label>
-          <select class="form-text-input" id="momo-network">
-            <option value="airtel">Airtel Zambia</option>
-            <option value="mtn">MTN Zambia</option>
-            <option value="zamtel">Zamtel Zambia</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="display:none;" id="card-fields-container">
-        <div class="form-group" style="background:#f8f9fa;border:1px solid #e9ecef;border-radius:8px;padding:10px;margin-bottom:12px;">
-          <p style="font-size:0.8rem;color:#495057;margin:0;">
-            🔒 Secure Card Processing via Tingg Gateway.
-          </p>
-        </div>
-      </div>
-
-      <div style="display:none;" id="bank-fields-container">
-        <div class="bank-details-box">
-          <span class="bank-title">Banking Details</span>
-          <div class="bank-row"><strong>Bank Name:</strong> <span>Indo Zambia Bank</span></div>
-          <div class="bank-row"><strong>Account Name:</strong> <span>Geolex Creations</span></div>
-          <div class="bank-row"><strong>Account Number:</strong> <span>0102040000725</span></div>
-          <div class="bank-row"><strong>Branch:</strong> <span>Livingstone</span></div>
-          <div class="bank-row"><strong>Sort Code:</strong> <span>091010</span></div>
-          <div class="bank-row"><strong>Swift Code:</strong> <span>INZAZMLX</span></div>
-        </div>
-      </div>
-
-      <p style="margin: 0;">
-        <button class="submit-donation-btn" id="pay-button" onclick="recordAndSubmit()">Pay ZMW 50.00</button>
-      </p>
-      <div style="margin-top:12px;text-align:center;">
-        <a style="color:#6c757d;text-decoration:none;font-size:0.8rem;font-weight:bold;cursor:pointer;" onclick="returnToStepOne()">← Edit Details</a>
-      </div>
-    </div>
-
-    <div class="state-container" id="iframe-state">
-      <div class="state-loader" id="loader-view">
-        <div class="spinner"></div>
-        <p id="loading-text" style="margin-top:15px;">Connecting securely...</p>
-      </div>
+    <!-- LOADING STATE -->
+    <div class="state-container" id="loading-state">
+      <div class="spinner"></div>
+      <p style="font-weight: bold; color: #555;">Connecting to Tingg Secure Checkout...</p>
     </div>
 
   </div>
 </div>
 
 <script>
-  let selectedMethod = 'momo';
   let isProcessing = false;
   const API_ENDPOINT = 'https://zrc-payment-backend.vercel.app/api/checkout';
 
@@ -281,47 +181,16 @@
     const currency = currencyPicker ? currencyPicker.value : 'ZMW';
     document.getElementById('header-amount-val').innerText = parseFloat(amount).toFixed(2);
     document.getElementById('header-currency-tag').innerText = currency;
-    const payBtn = document.getElementById('pay-button');
-    if (payBtn) payBtn.innerText = `Pay ${currency} ${parseFloat(amount).toFixed(2)}`;
+    document.getElementById('pay-button').innerText = `Donate ${currency} ${parseFloat(amount).toFixed(2)}`;
   }
 
-  function goToStepTwo() {
-    const amount = document.getElementById('donation-amount').value;
-    if (!amount || parseFloat(amount) <= 0) { alert("Please enter a valid amount."); return; }
-    document.getElementById('step-1-state').style.display = 'none';
-    document.getElementById('step-2-state').style.display = 'block';
-  }
-
-  function returnToStepOne() {
-    document.getElementById('step-2-state').style.display = 'none';
-    document.getElementById('step-1-state').style.display = 'block';
-  }
-
-  function selectMethod(type, element) {
-    selectedMethod = type;
-    document.querySelectorAll('.zrc-tab').forEach(t => t.classList.remove('active'));
-    element.classList.add('active');
-    document.getElementById('momo-number-container').style.display = (type === 'momo') ? 'block' : 'none';
-    document.getElementById('momo-fields-container').style.display = (type === 'momo') ? 'block' : 'none';
-    document.getElementById('card-fields-container').style.display = (type === 'card') ? 'block' : 'none';
-    document.getElementById('bank-fields-container').style.display = (type === 'bank') ? 'block' : 'none';
-  }
-
-  async function recordAndSubmit() {
+  async function submitDirectToTingg() {
     if (isProcessing) return;
     const amount = document.getElementById('donation-amount').value;
     if (!amount || parseFloat(amount) <= 0) { alert("Please enter a valid amount."); return; }
-
-    let phoneInput = '';
-    let networkInput = '';
-    if (selectedMethod === 'momo') {
-      phoneInput = document.getElementById('momo-number').value.trim();
-      if (!phoneInput || phoneInput.length < 9) {
-        alert("Please enter a valid phone number.");
-        return;
-      }
-      networkInput = document.getElementById('momo-network').value;
-    }
+    
+    const emailVal = document.getElementById('donor-email').value.trim();
+    if (!emailVal) { alert("Please enter a valid email address."); return; }
 
     isProcessing = true;
     const payBtn = document.getElementById('pay-button');
@@ -332,22 +201,19 @@
       ? 'Anonymous' 
       : `${document.getElementById('first-name').value} ${document.getElementById('last-name').value}`;
 
-    // FIXED: Changed donorEmail to 'email' to match backend requirements
     const donorRecord = {
       donorName: fullName,
       donationAmount: parseFloat(amount),
       donationCurrency: document.getElementById('currency-picker').value,
-      email: document.getElementById('donor-email').value, 
+      email: emailVal,
       messageText: getPledgedMessage(), 
-      paymentMethod: selectedMethod,
-      phoneNumber: phoneInput,
-      network: networkInput
+      paymentMethod: 'card', 
+      phoneNumber: '260970000000', 
+      network: 'default'
     };
 
-    document.querySelector('.zrc-header').style.display = 'none';
-    document.getElementById('step-2-state').style.display = 'none';
-    document.getElementById('iframe-state').style.display = 'block';
-    document.getElementById('iframe-state').classList.add('active');
+    document.getElementById('form-state').style.display = 'none';
+    document.getElementById('loading-state').classList.add('active');
 
     try {
       const res = await fetch(API_ENDPOINT, {
@@ -356,22 +222,18 @@
         body: JSON.stringify(donorRecord)
       });
       const data = await res.json();
-      if (res.ok && (data.status === 'success' || data.success === true)) {
-        if (data.redirect_url) {
-          (window.top || window).location.href = data.redirect_url;
-        } else {
-          throw new Error("Payment URL missing.");
-        }
+      
+      if (res.ok && data.redirect_url) {
+        window.top.location.href = data.redirect_url;
       } else {
         throw new Error(data.error || 'Transaction failed');
       }
     } catch (err) {
       alert("Error: " + err.message);
-      document.getElementById('iframe-state').style.display = 'none';
-      document.querySelector('.zrc-header').style.display = 'flex';
-      document.getElementById('step-2-state').style.display = 'block';
+      document.getElementById('loading-state').classList.remove('active');
+      document.getElementById('form-state').style.display = 'block';
       payBtn.disabled = false;
-      payBtn.innerText = `Pay ${document.getElementById('currency-picker').value} ${amount}`;
+      updateAmountDisplay();
       isProcessing = false;
     }
   }
